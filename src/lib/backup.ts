@@ -1,4 +1,5 @@
 import { db } from './db'
+import { downloadBlob } from './downloadFile'
 import { formatFileDate } from './formatDate'
 import { BACKUP_VERSION } from './parseBackup'
 import type { BackupFile } from '../types/backup'
@@ -33,18 +34,12 @@ export function downloadBackup (backup: BackupFile) {
   const blob = new Blob([JSON.stringify(backup)], {
     type: 'application/json',
   })
-  const url = URL.createObjectURL(blob)
-
-  const link = document.createElement('a')
-  link.href = url
-  link.download = `corcho-respaldo-${formatFileDate(backup.exportedAt)}.json`
-  link.click()
-
-  URL.revokeObjectURL(url)
+  downloadBlob(
+    blob,
+    `corcho-respaldo-${formatFileDate(backup.exportedAt)}.json`,
+  )
 }
 
-// Todo ocurre en una sola transacción: si algo falla a la mitad,
-// Dexie revierte los cambios y tus datos actuales quedan intactos.
 export async function restoreBackup (backup: BackupFile, mode: RestoreMode) {
   await db.transaction('rw', db.folders, db.tags, db.notes, async () => {
     if (mode === 'replace') {
