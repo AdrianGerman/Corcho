@@ -2,6 +2,7 @@ import { useCallback, useState } from "react"
 import { Tldraw, loadSnapshot, type Editor } from "tldraw"
 import "tldraw/tldraw.css"
 import type { CanvasNote } from "../../types/note"
+import { registerCanvasEditor } from "../../lib/canvasEditorRegistry"
 import { startCanvasAutosave } from "../../lib/canvasAutosave"
 import { startCanvasThumbnailSync } from "../../lib/canvasThumbnailSync"
 import { syncCanvasTheme } from "../../lib/canvasTheme"
@@ -22,6 +23,7 @@ export function CanvasEditor({ note }: CanvasEditorProps) {
         editor.clearHistory()
       }
 
+      const unregisterEditor = registerCanvasEditor(noteId, editor)
       const stopThemeSync = syncCanvasTheme(editor)
       const stopAutosave = startCanvasAutosave(editor, noteId)
       const stopThumbnailSync = startCanvasThumbnailSync(
@@ -31,6 +33,7 @@ export function CanvasEditor({ note }: CanvasEditorProps) {
       )
 
       return () => {
+        unregisterEditor()
         stopThemeSync()
         stopAutosave()
         stopThumbnailSync()
