@@ -1,5 +1,11 @@
 import clsx from "clsx"
-import { CircleCheck, Trash2, X, type LucideIcon } from "lucide-react"
+import {
+  CircleCheck,
+  Trash2,
+  TriangleAlert,
+  X,
+  type LucideIcon,
+} from "lucide-react"
 import type { ToastAction, ToastTone } from "./ToastContext"
 
 interface ToastItemProps {
@@ -12,6 +18,7 @@ interface ToastItemProps {
 const toneMeta: Record<ToastTone, { icon: LucideIcon; iconClass: string }> = {
   success: { icon: CircleCheck, iconClass: "text-emerald-500" },
   danger: { icon: Trash2, iconClass: "text-red-500" },
+  warning: { icon: TriangleAlert, iconClass: "text-amber-500" },
 }
 
 export function ToastItem({
