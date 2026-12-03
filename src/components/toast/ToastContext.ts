@@ -1,6 +1,6 @@
 import { createContext } from 'react'
 
-export type ToastTone = 'success' | 'danger'
+export type ToastTone = 'success' | 'danger' | 'warning'
 
 export interface ToastAction {
   label: string
