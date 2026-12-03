@@ -18,7 +18,7 @@ export function NotePage() {
 
   return (
     <div className="flex h-full flex-col">
-      <NoteHeader key={note.id} noteId={note.id} name={note.name} />
+      <NoteHeader key={note.id} note={note} />
       <NoteMetadataBar
         noteId={note.id}
         folderId={note.folderId}
