@@ -17,6 +17,7 @@ export async function createNote (params: {
   type: NoteType
   folderId: string | null
   tagIds: string[]
+  content?: Note['content']
 }): Promise<Note> {
   const now = Date.now()
 
@@ -28,7 +29,7 @@ export async function createNote (params: {
     createdAt: now,
     updatedAt: now,
     type: params.type,
-    content: initialContent(params.type),
+    content: params.content ?? initialContent(params.type),
   } as Note
 
   await db.notes.add(note)
