@@ -1,27 +1,28 @@
-import { useState, type FormEvent } from "react"
-import { useParams, Link, useNavigate } from "react-router-dom"
-import { ArrowLeft } from "lucide-react"
-import { useLiveQuery } from "dexie-react-hooks"
-import { db } from "../lib/db"
-import { createFolder, deleteFolder, renameFolder } from "../lib/notes"
-import { useToast } from "../hooks/useToast"
-import { SortedNoteGrid } from "../components/note/SortedNoteGrid"
-import { FolderGrid } from "../components/folder/FolderGrid"
-import { Button } from "../components/ui/Button"
-import { EditableTitle } from "../components/ui/EditableTitle"
-import { TextInput } from "../components/ui/TextInput"
+import { useState, type FormEvent } from 'react'
+import { useParams, Link, useNavigate } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db } from '../lib/db'
+import { createFolder, deleteFolder, renameFolder } from '../lib/notes'
+import { useToast } from '../hooks/useToast'
+import { ImportNotesButton } from '../components/note/ImportNotesButton'
+import { SortedNoteGrid } from '../components/note/SortedNoteGrid'
+import { FolderGrid } from '../components/folder/FolderGrid'
+import { Button } from '../components/ui/Button'
+import { EditableTitle } from '../components/ui/EditableTitle'
+import { TextInput } from '../components/ui/TextInput'
 
 export function FolderPage() {
   const { folderId } = useParams()
   const navigate = useNavigate()
   const { showToast } = useToast()
-  const [newFolderName, setNewFolderName] = useState("")
+  const [newFolderName, setNewFolderName] = useState('')
 
   const folders = useLiveQuery(() => db.folders.toArray(), [])
   const notes = useLiveQuery(
     () =>
       folderId
-        ? db.notes.where("folderId").equals(folderId).toArray()
+        ? db.notes.where('folderId').equals(folderId).toArray()
         : db.notes.toArray(),
     [folderId],
   )
@@ -30,16 +31,16 @@ export function FolderPage() {
     e.preventDefault()
     if (!newFolderName.trim()) return
     await createFolder(newFolderName)
-    setNewFolderName("")
-    showToast("Carpeta creada")
+    setNewFolderName('')
+    showToast('Carpeta creada')
   }
 
   async function handleDeleteFolder() {
     if (!folderId) return
-    if (!confirm("¿Eliminar esta carpeta? Las notas no se borrarán.")) return
+    if (!confirm('¿Eliminar esta carpeta? Las notas no se borrarán.')) return
     await deleteFolder(folderId)
-    showToast("Carpeta eliminada", "danger")
-    navigate("/folders")
+    showToast('Carpeta eliminada', 'danger')
+    navigate('/folders')
   }
 
   if (!folderId) {
@@ -77,14 +78,17 @@ export function FolderPage() {
       <div className="mb-4 flex items-center justify-between gap-4">
         <EditableTitle
           key={folderId}
-          value={folder?.name ?? ""}
+          value={folder?.name ?? ''}
           onSave={(name) => renameFolder(folderId, name)}
           placeholder="Carpeta"
           className="flex-1 text-lg"
         />
-        <Button variant="link-danger" onClick={handleDeleteFolder}>
-          Eliminar carpeta
-        </Button>
+        <div className="flex items-center gap-3">
+          <ImportNotesButton folderId={folderId} />
+          <Button variant="link-danger" onClick={handleDeleteFolder}>
+            Eliminar carpeta
+          </Button>
+        </div>
       </div>
       <SortedNoteGrid
         notes={notes}
