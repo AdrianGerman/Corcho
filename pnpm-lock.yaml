@@ -32,6 +32,9 @@ importers:
       '@tiptap/starter-kit':
         specifier: ^3.31.4
         version: 3.31.4
+      '@tldraw/assets':
+        specifier: 5.5.0
+        version: 5.5.0
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -2217,6 +2220,10 @@ packages:
   '@tiptap/starter-kit@3.31.4':
     resolution: {integrity: sha512-u7HIJ9vK6kFe4S4J2CIcDLrhRZzoTMSyU0XxjQ6lUNF7pWW3rMi//pvi8RcsZmxGjyb8CpXAqYgNl7f9WyaUeA==}
 
+  '@tldraw/assets@5.5.0':
+    resolution: {integrity: sha512-ae1YNpL0uTRI4UUJXRHMjDbERwl3SF1Wo61E3qlH8CMzwLDYyLH+nhISm0Lnlllifqnvv+SwFz5ByMRsYkMeCw==}
+    engines: {node: '>=22.12.0'}
+
   '@tldraw/driver@5.5.0':
     resolution: {integrity: sha512-yC/rs+1f7mnHNYZbaE/RrEKuiBcJLwaIYSsz+WXh+j48lERtCRnHjJgzFww1QxJedJvMuzF9JRymyuVT2R753Q==}
     engines: {node: '>=22.12.0'}
@@ -4074,7 +4081,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.29.17
       '@babel/helper-validator-option': 7.29.17
-      browserslist: 4.29.0
+      browserslist: 4.29.6
       lru-cache: 5.1.1
       semver: 6.3.1
 
@@ -4705,7 +4712,7 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.7
       '@babel/helper-plugin-utils': 7.29.17
-      '@babel/types': 7.29.8
+      '@babel/types': 7.29.18
       esutils: 2.0.3
 
   '@babel/runtime@7.29.17': {}
@@ -5810,7 +5817,7 @@ snapshots:
   '@rollup/plugin-babel@6.1.0(@babel/core@7.29.7)(rollup@4.70.1)':
     dependencies:
       '@babel/core': 7.29.7
-      '@babel/helper-module-imports': 7.29.7
+      '@babel/helper-module-imports': 7.29.17
       '@rollup/pluginutils': 5.6.0(rollup@4.70.1)
     optionalDependencies:
       rollup: 4.70.1
@@ -5844,7 +5851,7 @@ snapshots:
 
   '@rollup/pluginutils@5.6.0(rollup@4.70.1)':
     dependencies:
-      '@types/estree': 1.0.9
+      '@types/estree': 1.0.11
       estree-walker: 2.0.2
       picomatch: 4.0.7
     optionalDependencies:
@@ -6176,6 +6183,10 @@ snapshots:
       '@tiptap/extension-underline': 3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))
       '@tiptap/extensions': 3.31.4(@tiptap/core@3.31.4(@tiptap/pm@3.31.4))(@tiptap/pm@3.31.4)
       '@tiptap/pm': 3.31.4
+
+  '@tldraw/assets@5.5.0':
+    dependencies:
+      '@tldraw/utils': 5.5.0
 
   '@tldraw/driver@5.5.0(@floating-ui/dom@1.8.0)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
