@@ -1,11 +1,14 @@
 import { useCallback, useState } from "react"
 import { Tldraw, loadSnapshot, type Editor } from "tldraw"
+import { getAssetUrlsByImport } from "@tldraw/assets/imports.vite"
 import "tldraw/tldraw.css"
 import type { CanvasNote } from "../../types/note"
 import { registerCanvasEditor } from "../../lib/canvasEditorRegistry"
 import { startCanvasAutosave } from "../../lib/canvasAutosave"
 import { startCanvasThumbnailSync } from "../../lib/canvasThumbnailSync"
 import { syncCanvasTheme } from "../../lib/canvasTheme"
+
+const assetUrls = getAssetUrlsByImport()
 
 interface CanvasEditorProps {
   note: CanvasNote
@@ -44,7 +47,7 @@ export function CanvasEditor({ note }: CanvasEditorProps) {
 
   return (
     <div className="absolute inset-0">
-      <Tldraw onMount={handleMount} />
+      <Tldraw assetUrls={assetUrls} onMount={handleMount} />
     </div>
   )
 }

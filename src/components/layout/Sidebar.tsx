@@ -4,6 +4,7 @@ import {
   DatabaseBackup,
   Folder,
   House,
+  MonitorDown,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
@@ -12,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react"
 import { useGlobalShortcut } from "../../hooks/useGlobalShortcut"
+import { useInstallApp } from "../../hooks/useInstallApp"
 import { useSidebarCollapsed } from "../../hooks/useSidebarCollapsed"
 import { CreateNoteDialog } from "../note/CreateNoteDialog"
 import { SearchDialog } from "../search/SearchDialog"
@@ -33,6 +35,7 @@ const utilityItems = [
 
 export function Sidebar() {
   const { collapsed, toggleCollapsed } = useSidebarCollapsed()
+  const { canInstall, install } = useInstallApp()
   const [createDialogOpen, setCreateDialogOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
 
@@ -73,6 +76,14 @@ export function Sidebar() {
         </nav>
 
         <div className="mt-auto flex flex-col gap-1">
+          {canInstall && (
+            <SidebarButton
+              icon={MonitorDown}
+              label="Instalar app"
+              collapsed={collapsed}
+              onClick={install}
+            />
+          )}
           {utilityItems.map((item) => (
             <SidebarLink key={item.to} collapsed={collapsed} {...item} />
           ))}
