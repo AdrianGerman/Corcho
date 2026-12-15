@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from "react-router-dom"
 import { Sidebar } from "./components/layout/Sidebar"
 import { MoveNoteBar } from "./components/note/MoveNoteBar"
 import { usePurgeExpiredTrash } from "./hooks/usePurgeExpiredTrash"
+import { useRequestPersistentStorage } from "./hooks/useRequestPersistentStorage"
 import { HomePage } from "./pages/HomePage"
 import { FolderPage } from "./pages/FolderPage"
 import { TagPage } from "./pages/TagPage"
@@ -12,6 +13,7 @@ import { BackupPage } from "./pages/BackupPage"
 export default function App() {
   const location = useLocation()
   usePurgeExpiredTrash()
+  useRequestPersistentStorage()
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-(--surface) text-(--text)">
