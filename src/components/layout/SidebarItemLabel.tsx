@@ -13,7 +13,7 @@ export function SidebarItemLabel({
   return (
     <span
       className={clsx(
-        "overflow-hidden whitespace-nowrap transition-opacity duration-200",
+        "overflow-hidden text-ellipsis whitespace-nowrap transition-opacity duration-200",
         collapsed ? "w-0 opacity-0" : "ml-3 opacity-100",
       )}
     >
