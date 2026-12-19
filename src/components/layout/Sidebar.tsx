@@ -20,6 +20,7 @@ import { SearchDialog } from "../search/SearchDialog"
 import { SidebarBrand } from "./SidebarBrand"
 import { SidebarButton } from "./SidebarButton"
 import { SidebarLink } from "./SidebarLink"
+import { SidebarPinnedNotes } from "./SidebarPinnedNotes"
 import { ThemeToggle } from "./ThemeToggle"
 
 const navItems = [
@@ -75,7 +76,9 @@ export function Sidebar() {
           ))}
         </nav>
 
-        <div className="mt-auto flex flex-col gap-1">
+        <SidebarPinnedNotes collapsed={collapsed} />
+
+        <div className="mt-auto flex flex-col gap-1 pt-3">
           {canInstall && (
             <SidebarButton
               icon={MonitorDown}
