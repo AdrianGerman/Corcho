@@ -1,26 +1,28 @@
 import { useNavigate } from "react-router-dom"
+import { Copy } from "lucide-react"
 import { renameNote } from "../../lib/notes"
 import { moveNoteToTrash, restoreNoteFromTrash } from "../../lib/trash"
+import { useDuplicateNote } from "../../hooks/useDuplicateNote"
 import { useToast } from "../../hooks/useToast"
-import type { Note } from "../../types/note"
 import { Button } from "../ui/Button"
 import { EditableTitle } from "../ui/EditableTitle"
-import { ExportNoteButton } from "./ExportNoteButton"
 
 interface NoteHeaderProps {
-  note: Note
+  noteId: string
+  name: string
 }
 
-export function NoteHeader({ note }: NoteHeaderProps) {
+export function NoteHeader({ noteId, name }: NoteHeaderProps) {
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const duplicateNote = useDuplicateNote()
 
   async function handleDelete() {
-    await moveNoteToTrash(note.id)
+    await moveNoteToTrash(noteId)
     showToast("Nota movida a la papelera", "danger", {
       label: "Deshacer",
       onClick: async () => {
-        await restoreNoteFromTrash(note.id)
+        await restoreNoteFromTrash(noteId)
         showToast("Nota restaurada")
       },
     })
@@ -30,17 +32,22 @@ export function NoteHeader({ note }: NoteHeaderProps) {
   return (
     <header className="flex items-center justify-between gap-4 border-b border-(--border) bg-(--surface-raised) px-6 py-4">
       <EditableTitle
-        value={note.name}
-        onSave={(newName) => renameNote(note.id, newName)}
+        value={name}
+        onSave={(newName) => renameNote(noteId, newName)}
         placeholder="Sin título"
         className="flex-1 text-xl"
       />
-      <div className="flex shrink-0 items-center gap-3">
-        <ExportNoteButton note={note} />
-        <Button variant="link-danger" onClick={handleDelete}>
-          Eliminar
-        </Button>
-      </div>
+      <Button
+        variant="ghost"
+        className="flex shrink-0 items-center gap-2"
+        onClick={() => duplicateNote(noteId)}
+      >
+        <Copy className="size-4" />
+        Duplicar
+      </Button>
+      <Button variant="link-danger" className="shrink-0" onClick={handleDelete}>
+        Eliminar
+      </Button>
     </header>
   )
 }
