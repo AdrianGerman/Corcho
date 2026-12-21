@@ -1,15 +1,22 @@
 import { db } from './db'
 import { getTrashDaysLeft, TRASH_RETENTION_MS } from './trashRetention'
+import type { Note } from '../types/note'
 import type { TrashEntry } from '../types/trash'
 
-export async function moveNoteToTrash (id: string) {
+export async function moveNotesToTrash (ids: string[]) {
   await db.transaction('rw', db.notes, db.trash, async () => {
-    const note = await db.notes.get(id)
-    if (!note) return
+    const notes = (await db.notes.bulkGet(ids)).filter(
+      (note): note is Note => note !== undefined,
+    )
+    const deletedAt = Date.now()
 
-    await db.trash.put({ ...note, deletedAt: Date.now() })
-    await db.notes.delete(id)
+    await db.trash.bulkPut(notes.map((note) => ({ ...note, deletedAt })))
+    await db.notes.bulkDelete(notes.map((note) => note.id))
   })
+}
+
+export function moveNoteToTrash (id: string) {
+  return moveNotesToTrash([id])
 }
 
 export async function restoreNoteFromTrash (id: string) {
@@ -38,6 +45,12 @@ export async function restoreNoteFromTrash (id: string) {
       await db.trash.delete(id)
     },
   )
+}
+
+export async function restoreNotesFromTrash (ids: string[]) {
+  for (const id of ids) {
+    await restoreNoteFromTrash(id)
+  }
 }
 
 export async function deleteNotePermanently (id: string) {
