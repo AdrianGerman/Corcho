@@ -2,14 +2,20 @@ import { useState, type FormEvent } from "react"
 import { useParams, useNavigate } from "react-router-dom"
 import { useLiveQuery } from "dexie-react-hooks"
 import { db } from "../lib/db"
-import { createTag, deleteTag, renameTag } from "../lib/notes"
+import { createTag, renameTag } from "../lib/notes"
 import { useToast } from "../hooks/useToast"
 import { SortedNoteGrid } from "../components/note/SortedNoteGrid"
+import { DeleteTagDialog } from "../components/tag/DeleteTagDialog"
 import { TagCard } from "../components/tag/TagCard"
 import { Button } from "../components/ui/Button"
 import { EditableTitle } from "../components/ui/EditableTitle"
 import { TextInput } from "../components/ui/TextInput"
 import type { Note } from "../types/note"
+
+interface PendingTagDeletion {
+  tagId: string
+  redirectAfter: boolean
+}
 
 export function TagPage() {
   const { tagId } = useParams()
@@ -26,6 +32,8 @@ export function TagPage() {
   )
 
   const [newTagName, setNewTagName] = useState("")
+  const [pendingDeletion, setPendingDeletion] =
+    useState<PendingTagDeletion | null>(null)
 
   async function handleCreateTag(e: FormEvent) {
     e.preventDefault()
@@ -35,12 +43,17 @@ export function TagPage() {
     showToast("Tag creado")
   }
 
-  async function handleDeleteTag(id: string, redirectAfter = false) {
-    if (!confirm("¿Eliminar este tag? Se quitará de todas las notas.")) return
-    await deleteTag(id)
-    showToast("Tag eliminado", "danger")
-    if (redirectAfter) navigate("/tags")
-  }
+  const tagBeingDeleted = tags?.find((t) => t.id === pendingDeletion?.tagId)
+  const deleteDialog = pendingDeletion && tagBeingDeleted && (
+    <DeleteTagDialog
+      tagId={tagBeingDeleted.id}
+      tagName={tagBeingDeleted.name}
+      onClose={() => setPendingDeletion(null)}
+      onDeleted={
+        pendingDeletion.redirectAfter ? () => navigate("/tags") : undefined
+      }
+    />
+  )
 
   if (!tagId) {
     return (
@@ -64,13 +77,17 @@ export function TagPage() {
               key={tag.id}
               id={tag.id}
               name={tag.name}
-              onDelete={() => handleDeleteTag(tag.id)}
+              onDelete={() =>
+                setPendingDeletion({ tagId: tag.id, redirectAfter: false })
+              }
             />
           ))}
           {!tags?.length && (
             <p className="text-sm text-(--text-muted)">Aún no hay tags.</p>
           )}
         </div>
+
+        {deleteDialog}
       </div>
     )
   }
@@ -89,12 +106,14 @@ export function TagPage() {
         />
         <Button
           variant="link-danger"
-          onClick={() => handleDeleteTag(tagId, true)}
+          onClick={() => setPendingDeletion({ tagId, redirectAfter: true })}
         >
           Eliminar tag
         </Button>
       </div>
       <SortedNoteGrid notes={notes} emptyMessage="No hay notas con este tag." />
+
+      {deleteDialog}
     </div>
   )
 }
