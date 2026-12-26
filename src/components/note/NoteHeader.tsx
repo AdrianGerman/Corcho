@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom"
 import { Copy } from "lucide-react"
 import { renameNote } from "../../lib/notes"
 import { moveNoteToTrash, restoreNoteFromTrash } from "../../lib/trash"
+import { useActionRunner } from "../../hooks/useActionRunner"
 import { useDuplicateNote } from "../../hooks/useDuplicateNote"
 import { useToast } from "../../hooks/useToast"
 import { Button } from "../ui/Button"
@@ -15,18 +16,21 @@ interface NoteHeaderProps {
 export function NoteHeader({ noteId, name }: NoteHeaderProps) {
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const runAction = useActionRunner()
   const duplicateNote = useDuplicateNote()
 
-  async function handleDelete() {
-    await moveNoteToTrash(noteId)
-    showToast("Nota movida a la papelera", "danger", {
-      label: "Deshacer",
-      onClick: async () => {
-        await restoreNoteFromTrash(noteId)
-        showToast("Nota restaurada")
-      },
-    })
-    navigate("/")
+  function handleDelete() {
+    return runAction(async () => {
+      await moveNoteToTrash(noteId)
+      showToast("Nota movida a la papelera", "danger", {
+        label: "Deshacer",
+        onClick: async () => {
+          await restoreNoteFromTrash(noteId)
+          showToast("Nota restaurada")
+        },
+      })
+      navigate("/")
+    }, "No se pudo eliminar la nota")
   }
 
   return (
