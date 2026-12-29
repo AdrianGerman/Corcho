@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'corcho-sidebar-collapsed'
 
@@ -13,7 +13,7 @@ export function useSidebarCollapsed () {
     localStorage.setItem(STORAGE_KEY, String(collapsed))
   }, [collapsed])
 
-  const toggleCollapsed = () => setCollapsed((prev) => !prev)
+  const toggleCollapsed = useCallback(() => setCollapsed((prev) => !prev), [])
 
   return { collapsed, toggleCollapsed }
 }
