@@ -16,6 +16,7 @@ interface SidebarButtonProps extends Omit<
   collapsed: boolean
   tone?: Exclude<SidebarItemTone, "active">
   iconClassName?: string
+  shortcut?: string
 }
 
 export function SidebarButton({
@@ -24,13 +25,16 @@ export function SidebarButton({
   collapsed,
   tone = "idle",
   iconClassName,
+  shortcut,
   className,
   ...props
 }: SidebarButtonProps) {
+  const collapsedTitle = shortcut ? `${label} (${shortcut})` : label
+
   return (
     <button
       type="button"
-      title={collapsed ? label : undefined}
+      title={collapsed ? collapsedTitle : undefined}
       className={clsx(sidebarItemClasses(tone), className)}
       {...props}
     >
@@ -41,6 +45,11 @@ export function SidebarButton({
         )}
       />
       <SidebarItemLabel collapsed={collapsed}>{label}</SidebarItemLabel>
+      {shortcut && !collapsed && (
+        <kbd className="ml-auto rounded border border-current/30 px-1.5 py-0.5 text-[10px] font-medium opacity-70">
+          {shortcut}
+        </kbd>
+      )}
     </button>
   )
 }

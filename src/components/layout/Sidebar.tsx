@@ -15,6 +15,7 @@ import {
 import { useGlobalShortcut } from "../../hooks/useGlobalShortcut"
 import { useInstallApp } from "../../hooks/useInstallApp"
 import { useSidebarCollapsed } from "../../hooks/useSidebarCollapsed"
+import { formatShortcut, shortcuts } from "../../lib/shortcuts"
 import { CreateNoteDialog } from "../note/CreateNoteDialog"
 import { SearchDialog } from "../search/SearchDialog"
 import { SidebarBrand } from "./SidebarBrand"
@@ -41,7 +42,11 @@ export function Sidebar() {
   const [searchOpen, setSearchOpen] = useState(false)
 
   const openSearch = useCallback(() => setSearchOpen(true), [])
-  useGlobalShortcut("k", openSearch)
+  const openCreateDialog = useCallback(() => setCreateDialogOpen(true), [])
+
+  useGlobalShortcut(shortcuts.search, openSearch)
+  useGlobalShortcut(shortcuts.newNote, openCreateDialog)
+  useGlobalShortcut(shortcuts.toggleSidebar, toggleCollapsed)
 
   return (
     <>
@@ -56,15 +61,17 @@ export function Sidebar() {
         <SidebarButton
           icon={Plus}
           label="Nueva nota"
+          shortcut={formatShortcut(shortcuts.newNote)}
           collapsed={collapsed}
           tone="primary"
           iconClassName="group-hover:rotate-90"
           className="mb-1"
-          onClick={() => setCreateDialogOpen(true)}
+          onClick={openCreateDialog}
         />
         <SidebarButton
           icon={Search}
           label="Buscar"
+          shortcut={formatShortcut(shortcuts.search)}
           collapsed={collapsed}
           className="mb-3"
           onClick={openSearch}
@@ -94,6 +101,7 @@ export function Sidebar() {
           <SidebarButton
             icon={collapsed ? PanelLeftOpen : PanelLeftClose}
             label={collapsed ? "Expandir" : "Contraer"}
+            shortcut={formatShortcut(shortcuts.toggleSidebar)}
             collapsed={collapsed}
             onClick={toggleCollapsed}
           />
