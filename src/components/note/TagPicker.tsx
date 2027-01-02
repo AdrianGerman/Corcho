@@ -1,6 +1,8 @@
 import { useLiveQuery } from "dexie-react-hooks"
 import { db } from "../../lib/db"
+import { getTagColorStyle } from "../../lib/tagColors"
 import { FieldLabel } from "../ui/FieldLabel"
+import { TagDot } from "../ui/TagDot"
 import { ToggleChip } from "../ui/ToggleChip"
 
 interface TagPickerProps {
@@ -28,15 +30,22 @@ export function TagPicker({ selectedIds, onChange }: TagPickerProps) {
         </p>
       ) : (
         <div className="flex flex-wrap gap-2">
-          {tags?.map((tag) => (
-            <ToggleChip
-              key={tag.id}
-              active={selectedIds.includes(tag.id)}
-              onClick={() => toggleTag(tag.id)}
-            >
-              {tag.name}
-            </ToggleChip>
-          ))}
+          {tags?.map((tag) => {
+            const active = selectedIds.includes(tag.id)
+
+            return (
+              <ToggleChip
+                key={tag.id}
+                active={active}
+                activeClassName={getTagColorStyle(tag.color).chipActive}
+                className="inline-flex items-center gap-1.5"
+                onClick={() => toggleTag(tag.id)}
+              >
+                <TagDot color={tag.color} inverted={active} />
+                {tag.name}
+              </ToggleChip>
+            )
+          })}
         </div>
       )}
     </div>

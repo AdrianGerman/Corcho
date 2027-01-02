@@ -4,11 +4,13 @@ import clsx from "clsx"
 interface ToggleChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active: boolean
   shape?: "pill" | "block"
+  activeClassName?: string
 }
 
 export function ToggleChip({
   active,
   shape = "pill",
+  activeClassName,
   className,
   ...props
 }: ToggleChipProps) {
@@ -21,7 +23,7 @@ export function ToggleChip({
           ? "rounded-full px-3 py-1 text-xs"
           : "flex-1 rounded-lg px-3 py-2 text-sm",
         active
-          ? "border-(--accent) bg-(--accent) text-white"
+          ? (activeClassName ?? "border-(--accent) bg-(--accent) text-white")
           : "border-(--border) text-(--text-muted) hover:bg-(--surface-hover)",
         className,
       )}
