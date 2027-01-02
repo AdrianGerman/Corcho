@@ -7,16 +7,27 @@ interface BadgeProps {
   icon: LucideIcon
   to?: string
   muted?: boolean
+  colorClassName?: string
   children: ReactNode
 }
 
-export function Badge({ icon: Icon, to, muted = false, children }: BadgeProps) {
+export function Badge({
+  icon: Icon,
+  to,
+  muted = false,
+  colorClassName,
+  children,
+}: BadgeProps) {
   const classes = clsx(
     "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors",
     muted
       ? "border border-dashed border-(--border) text-(--text-muted)"
-      : "bg-(--accent-soft) text-(--accent)",
-    to && !muted && "hover:bg-(--accent) hover:text-white",
+      : (colorClassName ?? "bg-(--accent-soft) text-(--accent)"),
+    to &&
+      !muted &&
+      (colorClassName
+        ? "hover:brightness-95 dark:hover:brightness-125"
+        : "hover:bg-(--accent) hover:text-white"),
   )
 
   const content = (
